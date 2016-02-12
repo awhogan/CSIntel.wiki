@@ -70,3 +70,38 @@ To see this functionality try the `--day` option to pull all threat indicators t
 
 `CSIntel.py --day`
 
+This will return the past day's worth of updates in raw JSON format. 
+
+You can also search by adversary actor.
+
+`CSIntel.py --actor PUTTERPANDA`
+
+Or cast a wider net to examine all actors who match the string.
+
+`CSIntel.py --actors PANDA`
+
+Instead you could also search my what stage of the kill-chain the indicator fits into.
+
+`CSIntel.py --killchain c2`
+
+Or search for indicators known to target a particular industry.
+
+`CSIntel.py --target Retail`
+
+#Output
+
+All of the above search examples return the data found in JSON format. This is a very easy format for parsing and as such is ideal for integration. But this script includes a few output options to show more specific data as well. 
+
+`CSIntel.py --day --out indicators`
+
+This prints out the indicators pulled but also has the interesting feature of including any related indicators. One feature of CrowdStrike's threat intel is the metadata around the indicator can give you contextual information about it. Many included relations to other indicators. A particular RAT, for example, may be known to be relate to a particular adversary and known C2 domains. Those relations can be included here. 
+
+`CSIntel.py --day --out hashes`
+
+This will print a simplified list of each file hash returned by your search query. A single hash is listed on each line. This makes it very easy to integrate into any other tool that search for or take action by file hash. 
+
+`CSIntel.py --day --out domains`
+
+This will print a simplified list of each domain name returned by your search query. A single hash is listed on each line. This makes it very easy to integrate into any other tool that can block by domain. 
+
+You can see in the documentation that you can also specify the output to print only IP addresses, Actors identified, or Reports that CrowdStrike has written related to those indicators. 
